@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://58o0djco3bk6"]
+
+[ext_resource type="Script" uid="uid://b0pcqy505864k" path="res://scripts/inventory.gd" id="1_qw0r6"]
+[ext_resource type="PackedScene" uid="uid://xfw5rhbnv14c" path="res://scenes/slot.tscn" id="2_hj2ta"]
+[ext_resource type="PackedScene" uid="uid://ceys1xrbcgrwj" path="res://scenes/item.tscn" id="3_ty45s"]
+
+[node name="Inventory" type="Control" unique_id=250669427]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_qw0r6")
+slot_scene = ExtResource("2_hj2ta")
+dimensions = Vector2i(5, 5)
+item_scene = ExtResource("3_ty45s")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1163017205]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer" unique_id=1355895709]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0

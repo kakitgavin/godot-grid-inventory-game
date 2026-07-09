@@ -1,0 +1,117 @@
+extends Control
+
+@export var slot_scene: PackedScene
+@export var dimensions: Vector2i
+@export var item_scene: PackedScene
+
+@onready var grid_container: GridContainer = %GridContainer
+
+var grid_data: Array[Item] = []
+var item_held: Item = null
+
+func _ready() -> void:
+	create_slots()
+	init_grid_data()
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("spawn item"):
+		spawn_item(randi_range(1, 4))
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT && event.is_pressed():
+			var hovered_index = get_slot_index_from_coords(get_global_mouse_position())
+			if item_held != null:
+				attempt_to_place_item(hovered_index, item_held)
+			else:
+				var item_to_pick = grid_data[hovered_index]
+				if item_to_pick == null:
+					return
+				item_to_pick.get_picked_up()
+				item_held = item_to_pick
+				remove_item_data_from_grid(item_to_pick)
+
+func create_slots() -> void:
+	grid_container.columns = dimensions.x
+	for y in dimensions.y:
+		for x in dimensions.x:
+			var new_slot = slot_scene.instantiate()
+			grid_container.add_child(new_slot)
+
+func init_grid_data() -> void:
+	grid_data.resize(dimensions.x * dimensions.y)
+	grid_data.fill(null)
+
+func spawn_item(item_id: int) -> void:
+	if item_held != null:
+		return
+	var new_item:Item = item_scene.instantiate()
+	add_child(new_item)
+	new_item.global_position = get_global_mouse_position()
+	new_item.load_item(item_id)
+	new_item.is_picked = true
+	new_item.item_ID = item_id
+	item_held = new_item
+
+func get_slot_index_from_coords(coords: Vector2i) -> int:
+	coords -= Vector2i(self.global_position)
+	coords = coords / Globals.SLOT_SIZE
+	var index = coords.x + coords.y * grid_container.columns
+	if index > dimensions.x * dimensions.y || index < 0:
+		return - 1
+	#print(index)
+	return index
+
+func get_coords_from_slot_index(slot_index: int) -> Vector2i:
+	var column = slot_index % grid_container.columns
+	var row = slot_index / grid_container.columns
+	return Vector2i(global_position) + Vector2i(column * Globals.SLOT_SIZE, row * Globals.SLOT_SIZE)
+
+func attempt_to_place_item(hovered_index: int, item_to_add: Item) -> bool:
+	if not item_fits(hovered_index, item_to_add.item_coords):
+		return false
+	if item_in_area(hovered_index, item_to_add.item_coords):
+		return false
+	item_to_add.snap_item_to_grid(get_coords_from_slot_index(hovered_index))
+	add_item_data_to_grid(hovered_index, item_to_add)
+	item_held = null
+	return true
+
+func item_fits(slot_index: int, item_coords: Array) -> bool:
+	for coords in item_coords:
+		var slot_to_check: int = slot_index + coords[0] + coords[1] * grid_container.columns
+		var line_switch_check = slot_index % grid_container.columns + coords[0]
+		if slot_to_check < 0 || slot_to_check >= grid_data.size():
+			return false
+		if line_switch_check < 0 or line_switch_check >= grid_container.columns:
+			return false
+	return true
+
+func add_item_data_to_grid(slot_index: int, item_to_add: Item) -> void:
+	for coords in item_to_add.item_coords:
+		var index_to_add_data: int = slot_index + coords[0] + coords[1] * grid_container.columns
+		grid_data[index_to_add_data] = item_to_add
+
+func remove_item_data_from_grid(item_to_remove: Item) -> void:
+	for i in grid_data.size():
+		if grid_data[i] == item_to_remove:
+			grid_data[i] = null
+
+func item_in_area(slot_index: int, item_coords: Array) -> bool:
+	for coords in item_coords:
+		var slot_to_check: int = slot_index + coords[0] + coords[1] * grid_container.columns
+		if grid_data[slot_to_check] != null:
+			return true
+	return false
+
+func get_item_list_in_inventory() -> Array:
+	var temp_dictionary = {}
+	#var temp_array = []
+	for item in grid_data:
+		if item != null:
+			temp_dictionary[item] = null
+	#for item in temp_dictionary.keys():
+		#temp_array.push_back(item.item_ID)
+	#print(temp_array)
+	print(temp_dictionary.keys())
+	return temp_dictionary.keys()

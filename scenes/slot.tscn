@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://xfw5rhbnv14c"]
+
+[node name="Slot" type="ColorRect" unique_id=2074240955]
+custom_minimum_size = Vector2(16, 16)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1137.0
+offset_bottom = -633.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.056291647, 0.056291588, 0.056291573, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=954274961]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.1925559, 0.19255558, 0.19255579, 1)
+
+[node name="StatesFilter" type="ColorRect" parent="." unique_id=688257596]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 15.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
