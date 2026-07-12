@@ -1,4 +1,5 @@
 extends Control
+class_name Inventory
 
 @export var slot_scene: PackedScene
 @export var dimensions: Vector2i
@@ -6,18 +7,25 @@ extends Control
 
 @onready var grid_container: GridContainer = %GridContainer
 
+var is_enabled: bool = false
+
 var grid_data: Array[Item] = []
 var item_held: Item = null
 
 func _ready() -> void:
 	create_slots()
 	init_grid_data()
+	
 
 func _process(delta: float) -> void:
+	if not is_enabled:
+		return
 	if Input.is_action_just_pressed("spawn item"):
 		spawn_item(randi_range(1, 4))
 
 func _gui_input(event: InputEvent) -> void:
+	if not is_enabled:
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT && event.is_pressed():
 			var hovered_index = get_slot_index_from_coords(get_global_mouse_position())
@@ -115,3 +123,9 @@ func get_item_list_in_inventory() -> Array:
 	#print(temp_array)
 	print(temp_dictionary.keys())
 	return temp_dictionary.keys()
+
+func enable() -> void:
+	is_enabled = true
+
+func disable() -> void:
+	is_enabled = false

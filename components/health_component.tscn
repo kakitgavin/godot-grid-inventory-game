@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://u6iormli22oi"]
+
+[ext_resource type="Script" uid="uid://bh1e16mvx714v" path="res://scripts/health_component.gd" id="1_t2tvt"]
+
+[node name="HealthComponent" type="Node2D" unique_id=919375395]
+script = ExtResource("1_t2tvt")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1390419168]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.5
+offset_top = -10.5
+offset_right = 30.5
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12

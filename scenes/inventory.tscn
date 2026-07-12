@@ -13,7 +13,7 @@ dimensions = Vector2i(5, 5)
 item_scene = ExtResource("3_ty45s")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1163017205]
-layout_mode = 0
+layout_mode = 1
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 1
