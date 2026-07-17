@@ -2,11 +2,13 @@ extends Node
 
 var item_data: Dictionary = {}
 var item_coords_data: Dictionary = {}
+var item_value_data: Dictionary = {}
 @onready var item_data_path = "res://resources/Item_data.json"
 
 func _ready():
 	load_data(item_data_path)
 	set_grid_data()
+	set_item_value()
 
 func load_data(path : String) -> void:
 	if not FileAccess.file_exists(path):
@@ -24,3 +26,7 @@ func set_grid_data() -> void:
 			temp_coords_array.push_back(point.split(","))
 		item_coords_data[item] = temp_coords_array
 	#print(item_grid_data)	#check values
+
+func set_item_value() -> void:
+	for item in item_data.keys():
+		item_value_data[item] = item_data[item]["Value"]

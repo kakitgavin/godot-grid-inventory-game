@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://6c8kmlg55gop"]
+
+[ext_resource type="Script" uid="uid://beag3brp1b8ps" path="res://resources/enemy_data.gd" id="1_3cy8l"]
+
+[sub_resource type="Resource" id="Resource_5uy6h"]
+script = ExtResource("1_3cy8l")
+enemy_name = "Orc"
+atlas_region = Rect2(0, 32, 32, 32)
+max_health = 30
+metadata/_custom_type_script = "uid://beag3brp1b8ps"
+
+[resource]
+script = ExtResource("1_3cy8l")
+enemy_database = Array[ExtResource("1_3cy8l")]([SubResource("Resource_5uy6h")])
+metadata/_custom_type_script = "uid://beag3brp1b8ps"

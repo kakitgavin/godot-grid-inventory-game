@@ -1,6 +1,8 @@
 extends Control
 class_name Inventory
 
+signal change_to_inventory
+
 @export var slot_scene: PackedScene
 @export var dimensions: Vector2i
 @export var item_scene: PackedScene
@@ -83,6 +85,7 @@ func attempt_to_place_item(hovered_index: int, item_to_add: Item) -> bool:
 	item_to_add.snap_item_to_grid(get_coords_from_slot_index(hovered_index))
 	add_item_data_to_grid(hovered_index, item_to_add)
 	item_held = null
+	change_to_inventory.emit()
 	return true
 
 func item_fits(slot_index: int, item_coords: Array) -> bool:
@@ -104,6 +107,7 @@ func remove_item_data_from_grid(item_to_remove: Item) -> void:
 	for i in grid_data.size():
 		if grid_data[i] == item_to_remove:
 			grid_data[i] = null
+	change_to_inventory.emit()
 
 func item_in_area(slot_index: int, item_coords: Array) -> bool:
 	for coords in item_coords:
@@ -114,14 +118,10 @@ func item_in_area(slot_index: int, item_coords: Array) -> bool:
 
 func get_item_list_in_inventory() -> Array:
 	var temp_dictionary = {}
-	#var temp_array = []
 	for item in grid_data:
 		if item != null:
+			item.name = "Item" #add this so that the keys in dict dont have random generated name
 			temp_dictionary[item] = null
-	#for item in temp_dictionary.keys():
-		#temp_array.push_back(item.item_ID)
-	#print(temp_array)
-	print(temp_dictionary.keys())
 	return temp_dictionary.keys()
 
 func enable() -> void:

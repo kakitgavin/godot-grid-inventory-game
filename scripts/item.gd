@@ -8,6 +8,7 @@ var item_ID: int
 var item_coords: Array = []
 var is_picked = false
 var grid_anchor = null
+var item_value: float = -1.0
 
 func _process(delta: float) -> void:
 	if is_picked:
@@ -24,6 +25,7 @@ func load_item(a_ItemID : int) -> void:
 			converter_array.push_back(int(i))
 		item_coords.push_back(converter_array)
 	#print(item_coords)
+	item_value = DataHandler.item_value_data[str(a_ItemID)]
 
 func follow_mouse(delta: float) -> void:
 	global_position = lerp(global_position, get_global_mouse_position(), 25 * delta)

@@ -29,3 +29,8 @@ func _emit() -> void:
 	health_bar.value = current_health
 	print("HP: %d / %d" % [current_health, max_health])
 	
+func reset(_max_health: int) -> void:
+	max_health = _max_health
+	current_health = _max_health
+	health_bar.max_value = max_health
+	health_bar.value = max_health
