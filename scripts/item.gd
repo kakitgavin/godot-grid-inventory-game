@@ -32,8 +32,10 @@ func follow_mouse(delta: float) -> void:
 
 func snap_item_to_grid(target_pos: Vector2i) -> void:
 	var tween: Tween = get_tree().create_tween()
-	var item_anchor_offset = Vector2i(Globals.SLOT_SIZE / 2, Globals.SLOT_SIZE / 2)
-	var destination: Vector2 = Vector2(target_pos + item_anchor_offset)
+	var sprite_rect_center = Vector2i(texture.get_size().x / 2, texture.get_size().y / 2)
+	var destination: Vector2 = Vector2(target_pos + sprite_rect_center)
+	if int(rotation_degrees) % 180 != 0:
+		destination = Vector2(target_pos.x + sprite_rect_center.y, target_pos.y + sprite_rect_center.x)
 	tween.tween_property(self, "global_position", destination, 0.15)
 	is_picked = false
 	z_index = 0

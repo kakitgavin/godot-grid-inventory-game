@@ -9,12 +9,14 @@ class_name Enemy
 var texture: Texture2D = preload("res://assets/monsters.png")
 
 func _ready() -> void:
+	var new_enemy_data: EnemyData = enemy_data.enemy_database[randi_range(0, enemy_data.enemy_database.size() - 1)]
 	sprite2D.set_texture(texture)
 	sprite2D.set_region_enabled(true)
-	sprite2D.set_region_rect(enemy_data.enemy_database[0].atlas_region)
+	sprite2D.set_region_rect(new_enemy_data.atlas_region)
 	
-	health_component.reset(enemy_data.enemy_database[0].max_health)
+	health_component.reset(new_enemy_data.max_health)
 
 func respawn() -> void:
-	var new_enemy: EnemyData = enemy_data.enemy_database[randi_range(0, enemy_data.enemy_database.size())]
-	health_component.reset(new_enemy.max_health)
+	var new_enemy_data: EnemyData = enemy_data.enemy_database[randi_range(0, enemy_data.enemy_database.size() - 1)]
+	health_component.reset(new_enemy_data.max_health)
+	sprite2D.set_region_rect(new_enemy_data.atlas_region)

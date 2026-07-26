@@ -9,7 +9,21 @@ atlas_region = Rect2(0, 32, 32, 32)
 max_health = 30
 metadata/_custom_type_script = "uid://beag3brp1b8ps"
 
+[sub_resource type="Resource" id="Resource_jyhfs"]
+script = ExtResource("1_3cy8l")
+enemy_name = "Goblin"
+atlas_region = Rect2(64, 0, 32, 32)
+max_health = 10
+metadata/_custom_type_script = "uid://beag3brp1b8ps"
+
+[sub_resource type="Resource" id="Resource_5noyl"]
+script = ExtResource("1_3cy8l")
+enemy_name = "Skeleton"
+atlas_region = Rect2(0, 128, 32, 32)
+max_health = 20
+metadata/_custom_type_script = "uid://beag3brp1b8ps"
+
 [resource]
 script = ExtResource("1_3cy8l")
-enemy_database = Array[ExtResource("1_3cy8l")]([SubResource("Resource_5uy6h")])
+enemy_database = Array[ExtResource("1_3cy8l")]([SubResource("Resource_5uy6h"), SubResource("Resource_jyhfs"), SubResource("Resource_5noyl")])
 metadata/_custom_type_script = "uid://beag3brp1b8ps"

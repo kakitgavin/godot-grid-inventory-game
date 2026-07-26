@@ -32,5 +32,5 @@ func _emit() -> void:
 func reset(_max_health: int) -> void:
 	max_health = _max_health
 	current_health = _max_health
-	health_bar.max_value = max_health
-	health_bar.value = max_health
+	health_bar.set_max(_max_health)
+	health_bar.set_value_no_signal(_max_health)

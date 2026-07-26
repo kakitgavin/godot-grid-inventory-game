@@ -58,10 +58,11 @@ func spawn_item(item_id: int) -> void:
 	var new_item:Item = item_scene.instantiate()
 	add_child(new_item)
 	new_item.global_position = get_global_mouse_position()
+	new_item.get_picked_up()
 	new_item.load_item(item_id)
-	new_item.is_picked = true
 	new_item.item_ID = item_id
 	item_held = new_item
+	print(new_item.get_rect())
 
 func get_slot_index_from_coords(coords: Vector2i) -> int:
 	coords -= Vector2i(self.global_position)
@@ -82,7 +83,14 @@ func attempt_to_place_item(hovered_index: int, item_to_add: Item) -> bool:
 		return false
 	if item_in_area(hovered_index, item_to_add.item_coords):
 		return false
-	item_to_add.snap_item_to_grid(get_coords_from_slot_index(hovered_index))
+	var icon_anchor: Vector2 = Vector2(1000, 1000)
+	for coords in item_to_add.item_coords:
+		if icon_anchor.x > coords[0]:
+			icon_anchor.x = coords[0]
+		if icon_anchor.y > coords[1]:
+			icon_anchor.y = coords[1]
+	var target_index = hovered_index + icon_anchor.x + icon_anchor.y * grid_container.columns
+	item_to_add.snap_item_to_grid(get_coords_from_slot_index(target_index))
 	add_item_data_to_grid(hovered_index, item_to_add)
 	item_held = null
 	change_to_inventory.emit()
