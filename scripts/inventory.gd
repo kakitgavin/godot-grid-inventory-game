@@ -8,6 +8,7 @@ signal change_to_inventory
 @export var item_scene: PackedScene
 
 @onready var grid_container: GridContainer = %GridContainer
+@onready var reward_spawn_marker: Marker2D = %RewardSpawnMarker
 
 var is_enabled: bool = false
 
@@ -17,19 +18,34 @@ var item_held: Item = null
 func _ready() -> void:
 	create_slots()
 	init_grid_data()
-	
 
-func _process(delta: float) -> void:
+
+func _process(_delta: float) -> void:
 	if not is_enabled:
 		return
-	if Input.is_action_just_pressed("spawn item"):
-		spawn_item(randi_range(1, 4))
 
-func _gui_input(event: InputEvent) -> void:
+#func _gui_input(event: InputEvent) -> void:
+	#if not is_enabled:
+		#return
+	#if event is InputEventMouseButton:
+		#if event.button_index == MOUSE_BUTTON_LEFT && event.is_pressed():
+			#var hovered_index = get_slot_index_from_coords(get_global_mouse_position())
+			#if item_held != null:
+				#attempt_to_place_item(hovered_index, item_held)
+			#else:
+				#var item_to_pick = grid_data[hovered_index]
+				#if item_to_pick == null:
+					#return
+				#item_to_pick.get_picked_up()
+				#item_held = item_to_pick
+				#remove_item_data_from_grid(item_to_pick)
+
+func _on_grid_container_gui_input(event: InputEvent) -> void:
 	if not is_enabled:
 		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT && event.is_pressed():
+			print('clicked on the grid!')
 			var hovered_index = get_slot_index_from_coords(get_global_mouse_position())
 			if item_held != null:
 				attempt_to_place_item(hovered_index, item_held)
@@ -40,6 +56,16 @@ func _gui_input(event: InputEvent) -> void:
 				item_to_pick.get_picked_up()
 				item_held = item_to_pick
 				remove_item_data_from_grid(item_to_pick)
+
+func _on_item_clicked_outside(event: InputEvent, clicked_item:Item) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT && event.is_pressed():
+			print('clicked on item')
+			if item_held != null:
+				return
+			clicked_item.get_picked_up()
+			item_held = clicked_item
+			clicked_item.icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func create_slots() -> void:
 	grid_container.columns = dimensions.x
@@ -52,17 +78,14 @@ func init_grid_data() -> void:
 	grid_data.resize(dimensions.x * dimensions.y)
 	grid_data.fill(null)
 
-func spawn_item(item_id: int) -> void:
-	if item_held != null:
-		return
+func spawn_item(item_id: int = randi_range(1, 4), target_pos: Vector2 = reward_spawn_marker.global_position) -> void:
 	var new_item:Item = item_scene.instantiate()
+	#to do: spawn item in some location in the game, mouse pos? or some specific point
 	add_child(new_item)
-	new_item.global_position = get_global_mouse_position()
-	new_item.get_picked_up()
+	new_item.global_position = target_pos
 	new_item.load_item(item_id)
 	new_item.item_ID = item_id
-	item_held = new_item
-	print(new_item.get_rect())
+	new_item.icon.gui_input.connect(_on_item_clicked_outside.bind(new_item))
 
 func get_slot_index_from_coords(coords: Vector2i) -> int:
 	coords -= Vector2i(self.global_position)

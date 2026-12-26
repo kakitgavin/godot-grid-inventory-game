@@ -1,8 +1,7 @@
-extends Sprite2D
+extends Node2D
 class_name Item
 
-#things to remind myself, when drawing new item, i have to draw it in a square coordinate plane
-#otherwise the item anchor can be inconsistent, the center should be [0, 0]
+@onready var icon: TextureRect = $TextureRect
 
 var item_ID: int
 var item_coords: Array = []
@@ -18,13 +17,12 @@ func _process(delta: float) -> void:
 
 func load_item(a_ItemID : int) -> void:
 	var Icon_path = "res://assets/" + DataHandler.item_data[str(a_ItemID)]["Name"] + ".png"
-	texture = load(Icon_path)
+	icon.texture = load(Icon_path)
 	for coords in DataHandler.item_coords_data[str(a_ItemID)]:
 		var converter_array := []
 		for i in coords :
 			converter_array.push_back(int(i))
 		item_coords.push_back(converter_array)
-	#print(item_coords)
 	item_value = DataHandler.item_value_data[str(a_ItemID)]
 
 func follow_mouse(delta: float) -> void:
@@ -32,7 +30,7 @@ func follow_mouse(delta: float) -> void:
 
 func snap_item_to_grid(target_pos: Vector2i) -> void:
 	var tween: Tween = get_tree().create_tween()
-	var sprite_rect_center = Vector2i(texture.get_size().x / 2, texture.get_size().y / 2)
+	var sprite_rect_center = Vector2i(icon.get_size().x / 2, icon.get_size().y / 2)
 	var destination: Vector2 = Vector2(target_pos + sprite_rect_center)
 	if int(rotation_degrees) % 180 != 0:
 		destination = Vector2(target_pos.x + sprite_rect_center.y, target_pos.y + sprite_rect_center.x)

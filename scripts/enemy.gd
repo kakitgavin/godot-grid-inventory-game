@@ -2,21 +2,23 @@ extends Node2D
 class_name Enemy
 
 @export var health_component: HealthComponent
-@export var enemy_data: EnemyData
+var current_data: EnemyData
+var texture: Texture2D = preload("res://assets/monsters.png")
+const ENEMY_CATALOG: EnemyCatalog = preload("res://resources/enemy_catalog.tres")
 
 @onready var sprite2D: Sprite2D = $Sprite2D
 
-var texture: Texture2D = preload("res://assets/monsters.png")
-
 func _ready() -> void:
-	var new_enemy_data: EnemyData = enemy_data.enemy_database[randi_range(0, enemy_data.enemy_database.size() - 1)]
+	current_data = ENEMY_CATALOG.enemies.pick_random()
+	apply_enemy_data()
+
+func apply_enemy_data() -> void:
 	sprite2D.set_texture(texture)
 	sprite2D.set_region_enabled(true)
-	sprite2D.set_region_rect(new_enemy_data.atlas_region)
-	
-	health_component.reset(new_enemy_data.max_health)
+	sprite2D.set_region_rect(current_data.atlas_region)
+	health_component.reset(current_data.max_health)
 
 func respawn() -> void:
-	var new_enemy_data: EnemyData = enemy_data.enemy_database[randi_range(0, enemy_data.enemy_database.size() - 1)]
-	health_component.reset(new_enemy_data.max_health)
-	sprite2D.set_region_rect(new_enemy_data.atlas_region)
+	current_data = ENEMY_CATALOG.enemies.pick_random()
+	health_component.reset(current_data.max_health)
+	sprite2D.set_region_rect(current_data.atlas_region)

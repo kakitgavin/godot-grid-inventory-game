@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyCatalog" format=3 uid="uid://dkje4ceisx642"]
+
+[ext_resource type="Script" uid="uid://beag3brp1b8ps" path="res://resources/enemy_data.gd" id="1_3y6gb"]
+[ext_resource type="Script" uid="uid://dpucoinmdip7l" path="res://resources/enemy_catalog.gd" id="2_xppol"]
+
+[sub_resource type="Resource" id="Resource_3y6gb"]
+script = ExtResource("1_3y6gb")
+enemy_name = "Orc"
+atlas_region = Rect2(0, 32, 32, 32)
+max_health = 30
+attack_damage = 2
+metadata/_custom_type_script = "uid://beag3brp1b8ps"
+
+[sub_resource type="Resource" id="Resource_xppol"]
+script = ExtResource("1_3y6gb")
+enemy_name = "Goblin"
+atlas_region = Rect2(64, 0, 32, 32)
+max_health = 10
+attack_damage = 2
+metadata/_custom_type_script = "uid://beag3brp1b8ps"
+
+[sub_resource type="Resource" id="Resource_y37np"]
+script = ExtResource("1_3y6gb")
+enemy_name = "Skeleton"
+atlas_region = Rect2(0, 128, 32, 32)
+max_health = 20
+attack_damage = 2
+metadata/_custom_type_script = "uid://beag3brp1b8ps"
+
+[resource]
+script = ExtResource("2_xppol")
+enemies = Array[ExtResource("1_3y6gb")]([SubResource("Resource_3y6gb"), SubResource("Resource_xppol"), SubResource("Resource_y37np")])
+metadata/_custom_type_script = "uid://dpucoinmdip7l"

@@ -4,7 +4,7 @@ class_name HealthComponent
 @export var max_health: int
 var current_health: int
 
-signal health_changed(value: int)
+signal health_changed(current_health: int, max_health: int)
 signal died
 
 @onready var health_bar: ProgressBar = $HealthBar
